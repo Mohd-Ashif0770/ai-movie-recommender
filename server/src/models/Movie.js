@@ -55,6 +55,10 @@ const movieSchema = new mongoose.Schema(
       type: [Number],
       default: undefined,
     },
+    embeddingModel: {
+      type: String,
+      default: undefined,
+    },
   },
   {
     timestamps: true,
