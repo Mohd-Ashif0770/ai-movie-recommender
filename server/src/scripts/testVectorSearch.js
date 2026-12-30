@@ -11,7 +11,7 @@ const testVectorSearch = async () => {
     await connectDB();
 
     const query =
-      "Emotional romantic movies with tragic endings";
+      "Superhero movies with alternate universes";
 
     const queryText = buildQueryEmbeddingText(query);
 
