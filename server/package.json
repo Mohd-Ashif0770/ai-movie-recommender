@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "ingest": "node src/scripts/ingestMovies.js",
-    "embed": "node src/scripts/generateEmbeddings.js"
+    "embed": "node src/scripts/generateEmbeddings.js", 
+    "ingest:genres": "node src/scripts/ingestByGenre.js"
   },
   "keywords": [],
   "author": "",
