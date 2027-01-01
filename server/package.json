@@ -9,7 +9,8 @@
     "dev": "nodemon src/server.js",
     "ingest": "node src/scripts/ingestMovies.js",
     "embed": "node src/scripts/generateEmbeddings.js", 
-    "ingest:genres": "node src/scripts/ingestByGenre.js"
+    "ingest:genres": "node src/scripts/ingestByGenre.js",
+    "evaluate": "node src/scripts/evaluateSearch.js"
   },
   "keywords": [],
   "author": "",

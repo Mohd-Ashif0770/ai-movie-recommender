@@ -255,6 +255,16 @@ Add an optional `"genre": "Comedy"` to search only movies of that genre.
 
 Invalid requests are rejected by Zod before reaching the embedding API. The endpoint can return fewer than three movies when fewer eligible movies are indexed.
 
+## Measure search quality
+
+From the `server` folder:
+
+```bash
+npm run evaluate
+```
+
+This runs 10 searches with known right answers and counts how many of the expected movies appear in the top 3. Run it before and after changing the search to see whether the results improved. Each run makes 10 Gemini calls.
+
 ## Project folder structure
 
 ```text
