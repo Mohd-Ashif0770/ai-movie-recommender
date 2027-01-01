@@ -1,4 +1,4 @@
-# AI Movie Recommendation System
+# Kinema: AI Movie Recommendation System
 
 A learning-focused movie discovery application that recommends movies based on what a person wants to watch, rather than requiring an exact movie title.
 
@@ -16,6 +16,7 @@ The goal is to learn how AI embeddings, vectors and vector databases work togeth
 
 ## Main features
 
+- Browse Trending, Action and Horror movies as soon as the page opens.
 - Search for movies using everyday language.
 - Get up to three recommendations ranked by their relevance.
 - View movie posters, descriptions, genres, release years and audience ratings.
@@ -241,6 +242,7 @@ The backend health check is available at [http://localhost:5000/api/health](http
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
 | GET | `/api/health` | Check whether the backend is running. |
+| GET | `/api/movies` | Get the Trending, Action and Horror rows for the home page. |
 | POST | `/api/recommendations` | Find movies matching a natural-language query. |
 
 Example recommendation request:
@@ -271,7 +273,7 @@ This runs 10 searches with known right answers and counts how many of the expect
 ai-movie-recommender/
 ├── client/
 │   └── src/
-│       ├── components/     # Search bar and movie cards
+│       ├── components/     # Search bar, movie rows and cards
 │       ├── pages/          # Home page
 │       └── services/       # Axios instance and API calls
 ├── server/

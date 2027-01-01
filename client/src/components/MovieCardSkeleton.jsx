@@ -1,24 +1,12 @@
 function MovieCardSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden animate-pulse"
-    >
-      <div className="aspect-[2/3] bg-zinc-800" />
-
-      <div className="p-5 space-y-4">
-        <div className="h-6 w-3/4 bg-zinc-800 rounded" />
-
-        <div className="h-3 w-1/3 bg-zinc-800 rounded" />
-
-        <div className="flex gap-2">
-          <div className="h-6 w-20 bg-zinc-800 rounded-full" />
-          <div className="h-6 w-16 bg-zinc-800 rounded-full" />
-        </div>
-
-        <div className="h-3 bg-zinc-800 rounded" />
-        <div className="h-3 bg-zinc-800 rounded" />
-        <div className="h-3 w-2/3 bg-zinc-800 rounded" />
+    <div aria-hidden="true" className="flex gap-5 motion-safe:animate-pulse">
+      <div className="w-32 sm:w-36 shrink-0 aspect-[2/3] bg-surface rounded-lg" />
+      <div className="flex-1">
+        <div className="h-5 w-3/4 bg-surface rounded" />
+        <div className="mt-3 h-3 w-1/2 bg-surface rounded" />
+        <div className="mt-6 h-3 bg-surface rounded" />
+        <div className="mt-3 h-3 w-2/3 bg-surface rounded" />
       </div>
     </div>
   );

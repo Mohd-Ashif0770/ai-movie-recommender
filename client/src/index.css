@@ -1,1 +1,109 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", "Segoe UI", sans-serif;
+  --color-ground: #0b0b0d;
+  --color-surface: #17171a;
+  --color-line: #2c2c31;
+  --color-accent: #ff8a1f;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-enter: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  background: var(--color-ground);
+}
+
+@layer base {
+  button:not(:disabled),
+  select,
+  option {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Genre dropdown: a real <select>, drawn by the page instead of the system.
+   shortcut: browsers without base-select show their own list, build a custom listbox if they must match */
+@supports (appearance: base-select) {
+  .genre-select,
+  .genre-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .genre-select {
+    display: flex;
+    align-items: center;
+  }
+
+  .genre-select::picker-icon {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0.25rem 0 auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+  }
+
+  .genre-select:open {
+    background: var(--color-line);
+  }
+
+  .genre-select::picker(select) {
+    margin-block: 0.75rem;
+    position-try-order: normal; /* open below unless it does not fit */
+    padding: 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.6);
+    scrollbar-width: thin;
+  }
+
+  /* Columns, read top to bottom, so a wide screen shows every option without scrolling */
+  .genre-select:open::picker(select) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(10, auto);
+    grid-auto-columns: minmax(9rem, 1fr);
+
+    @media (width >= 40rem) {
+      grid-template-rows: repeat(7, auto);
+    }
+  }
+
+  .genre-select option {
+    min-height: 2.5rem;
+    padding-inline: 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-zinc-200);
+  }
+
+  .genre-select option:is(:hover, :focus-visible) {
+    background: var(--color-line);
+    color: white;
+    outline: none;
+  }
+
+  .genre-select option:checked {
+    color: var(--color-accent);
+  }
+
+  .genre-select option::checkmark {
+    order: 1;
+    margin-left: auto;
+  }
+}
