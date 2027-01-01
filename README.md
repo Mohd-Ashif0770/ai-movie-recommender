@@ -128,7 +128,7 @@ npm install
 
 ### 2. Configure the backend
 
-Create a file named `.env` inside the `server` folder. Replace the uppercase placeholder values with your own credentials.
+Copy `server/.env.example` to `server/.env`. Replace the uppercase placeholder values with your own credentials.
 
 ```env
 PORT=5000
@@ -150,7 +150,7 @@ The database used during development is `test`, with the collection `movies`. Ke
 
 ### 3. Configure the frontend
 
-Create `frontend/.env`:
+Create `client/.env`:
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -226,7 +226,7 @@ In the `server` terminal:
 npm run dev
 ```
 
-In the `frontend` terminal:
+In the `client` terminal:
 
 ```bash
 npm run dev
@@ -269,17 +269,16 @@ This runs 10 searches with known right answers and counts how many of the expect
 
 ```text
 ai-movie-recommender/
-├── frontend/
+├── client/
 │   └── src/
-│       ├── components/     # Search bar, movie cards and footer
-│       ├── config/         # Axios instance
+│       ├── components/     # Search bar and movie cards
 │       ├── pages/          # Home page
-│       └── services/       # Frontend API calls
+│       └── services/       # Axios instance and API calls
 ├── server/
 │   └── src/
 │       ├── config/         # MongoDB and external API clients
 │       ├── controllers/    # Recommendation request logic
-│       ├── middleware/     # Request validation
+│       ├── middlewares/    # Request validation
 │       ├── models/         # Movie database schema
 │       ├── routes/         # API endpoints
 │       ├── scripts/        # Ingestion, embeddings and testing
