@@ -1,14 +1,9 @@
 import api from "./axios";
 
-export const checkHealth = async () => {
-    const response = await api.get("/health");
-    return response.data;
-};
-
-export const getRecommendations = async (query) => {
+export const getRecommendations = async (query, genre) => {
   const response = await api.post(
     "/recommendations",
-    { query },
+    { query, genre },
     { timeout: 45000 }
   );
 

@@ -7,6 +7,7 @@ import MovieCardSkeleton from "../components/MovieCardSkeleton";
 
 function Home() {
   const [query, setQuery] = useState("");
+  const [genre, setGenre] = useState("");
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
@@ -30,7 +31,7 @@ function Home() {
       setMovies([]);
       setHasSearched(true);
 
-      const data = await getRecommendations(searchQuery);
+      const data = await getRecommendations(searchQuery, genre);
 
       setMovies(data.movies);
     } catch (error) {
@@ -59,6 +60,8 @@ function Home() {
           <SearchBar
             query={query}
             setQuery={setQuery}
+            genre={genre}
+            setGenre={setGenre}
             onSearch={handleSearch}
             isLoading={isLoading}
           />
@@ -70,51 +73,6 @@ function Home() {
           )}
         </section>
 
-        {/* <section className="mt-16" aria-live="polite">
-          {isLoading && (
-            <p className="text-center text-zinc-400">
-              Finding relevant movies...
-            </p>
-          )}
-
-          {!isLoading &&
-            !error &&
-            hasSearched &&
-            movies.length === 0 && (
-              <p className="text-center text-zinc-400">
-                No recommendations found.
-              </p>
-            )}
-
-          {!isLoading && movies.length > 0 && (
-            <>
-              <h2 className="text-2xl font-semibold mb-6">
-                Recommended Movies
-              </h2>
-
-              <div className="grid md:grid-cols-3 gap-5">
-                {movies.map((movie) => (
-                  <div
-                    key={movie.tmdbId}
-                    className="bg-zinc-900 border border-zinc-800 rounded-xl p-5"
-                  >
-                    <h3 className="text-xl font-semibold">
-                      {movie.title}
-                    </h3>
-
-                    <p className="text-zinc-400 mt-2">
-                      {movie.genres.join(", ")}
-                    </p>
-
-                    <p className="text-violet-400 mt-4">
-                      Similarity: {movie.similarity.toFixed(4)}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-        </section> */}
         <section className="mt-16" aria-live="polite">
           {isLoading && (
             <>

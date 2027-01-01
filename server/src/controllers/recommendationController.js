@@ -4,13 +4,13 @@ import { buildQueryEmbeddingText } from "../utils/embeddingText.js";
 
 export const getRecommendations = async (req, res) => {
   try {
-    const { query } = req.body;
+    const { query, genre } = req.body;
 
     const queryText = buildQueryEmbeddingText(query);
 
     const queryVector = await generateEmbedding(queryText);
 
-    const movies = await searchMoviesByVector(queryVector);
+    const movies = await searchMoviesByVector(queryVector, { genre });
 
     return res.status(200).json({
       success: true,

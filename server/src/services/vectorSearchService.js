@@ -1,14 +1,18 @@
 import Movie from "../models/Movie.js";
 
-export const searchMoviesByVector = async (queryVector) => {
+export const searchMoviesByVector = async (
+  queryVector,
+  { exact = false, numCandidates = 60, genre } = {}
+) => {
   const movies = await Movie.aggregate([
     {
       $vectorSearch: {
         index: process.env.VECTOR_INDEX_NAME,
         path: "embedding",
         queryVector: queryVector,
-        exact: false,  //  Enables approximate search (ANN).  Set to true for exact matches (ENN), false for approximate matches.
-        numCandidates: 60,
+        exact, // true = exact search (ENN), false = approximate search (ANN)
+        ...(!exact && { numCandidates }), // MongoDB allows numCandidates only for ANN
+        ...(genre && { filter: { genres: genre } }), // pre-filter: runs before the top 3 are picked
         limit: 3,
       },
     },
